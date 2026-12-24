@@ -1,4 +1,4 @@
-# SOLCO Residences
+# AUVREN Residences
 
 [**Explore the live site**](https://djordje3002.github.io/Solco3D/)
 

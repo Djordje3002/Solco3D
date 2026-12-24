@@ -397,8 +397,8 @@ form.elements.date.min=[today.getFullYear(),pad(today.getMonth()+1),pad(today.ge
 form.onsubmit=e=>{
   e.preventDefault();
   const data=Object.fromEntries(new FormData(form));
-  summary.textContent='I’d like to arrange a private viewing at Solco.\n\n'+data.home+'\nPreferred date — '+data.date+'\n\n'+(data.message.trim()?data.message.trim()+'\n\n':'')+data.name.trim()+'\n'+data.email;
-  $('#mail').href='mailto:?subject=Solco%20viewing%20request&body='+encodeURIComponent(summary.textContent);
+  summary.textContent='I’d like to arrange a private viewing at Auvren.\n\n'+data.home+'\nPreferred date — '+data.date+'\n\n'+(data.message.trim()?data.message.trim()+'\n\n':'')+data.name.trim()+'\n'+data.email;
+  $('#mail').href='mailto:?subject=Auvren%20viewing%20request&body='+encodeURIComponent(summary.textContent);
   $('#copy').textContent='Copy request';
   dialog.showModal()
 };
