@@ -193,13 +193,128 @@ function paint(t){
   orb.style.visibility=t>.68?'hidden':'visible';
   $('.overlay').style.opacity=1-leaving;
 }
+// The same terrace at two times of day. Keep the lights registered to
+// the image, independent of the responsive crop and the camera motion.
+const finale=$('#sunset'),terrace=$('.terrace-view'),night=$('#night'),glints=$('.sparkles');
+const duskTitle=$('.last-light'),sign=$('.signature'),letters=$('.signature svg');
+const hand=$('.sun-dial i'),hour=$('#hour'),play=$('#sunset-play');
+const fins=Array.from({length:19},()=>{
+  const slat=document.createElement('i');
+  $('.fins').appendChild(slat);
+  return slat;
+});
+let seed=29;
+const random=()=>((seed=seed*16807%2147483647)/2147483647);
+function glint(x,y,size){
+  const dot=document.createElement('i');
+  dot.style.cssText='left:'+100*x/1672+'%;top:'+100*y/941+'%;--size:'+size+'px;--delay:-'+random()*6+'s;--duration:'+(1.4+random()*3.2)+'s';
+  glints.appendChild(dot);
+}
+for(let i=0;i<125;i++)glint(830+840*random(),478+104*random(),.8+1.35*random());
+for(let i=0;i<45;i++)glint(1070+570*random(),135+215*random(),.7+1.1*random());
+
+let eveningStart,eveningLength,crop,eveningAt=0,eveningTarget=0;
+let galleryAt=0,galleryTarget=0;
+let ride=0,playing=false;
+
+function measureEvening(){
+  eveningStart=finale.offsetTop;
+  eveningLength=Math.max(1,finale.offsetHeight-height);
+  crop=Math.max(0,terrace.offsetWidth-viewport.clientWidth);
+}
+function showEvening(p){
+  const dusk=ease(.29,.80,p),reveal=ease(.72,.94,p);
+  const glide=ease(0,1,p);
+  // The right side of the terrace contains the skyline. Pan into it on phones.
+  const x=crop*mix(.08,-.22,glide);
+  terrace.style.transform='translate3d(calc(-50% + '+x+'px),-50%,0) scale('+mix(1.14,1,glide)+')';
+  night.style.opacity=dusk;
+  glints.style.opacity=ease(.52,.84,p);
+  glints.style.visibility=p<.5?'hidden':'visible';
+  const open=ease(0,.35,p);
+  for(let i=0;i<fins.length;i++){
+    const wave=(fins.length-1-i)/(fins.length-1);
+    const u=ease(wave*.14,wave*.14+.21,p);
+    fins[i].style.transform='perspective(950px) rotateY('+mix(44,90,u)+'deg)';
+    fins[i].style.opacity=1-ease(.7,1,u);
+  }
+  duskTitle.style.opacity=1-ease(.06,.27,p);
+  duskTitle.style.transform='translateY('+(-open*52)+'px)';
+  sign.style.opacity=ease(.71,.79,p);
+  sign.style.transform='translateY('+((1-reveal)*42)+'px)';
+  letters.style.strokeDasharray='850';
+  letters.style.strokeDashoffset=850*(1-reveal);
+  letters.style.fillOpacity=ease(.84,.98,p);
+  sign.lastElementChild.style.opacity=ease(.88,.98,p);
+  const time=Math.round(365+175*dusk);
+  hour.textContent=Math.floor(time/60)+':'+pad(time%60)+' PM';
+  hand.style.width=100*p+'%';
+  const caption=playing?'Pause':p>.985?'Replay sunset':'Play sunset';
+  if(play.textContent!==caption)play.textContent=caption;
+}
+
+// Use elapsed time for chapter jumps and playback so a touch or wheel
+// movement always gives scroll control straight back to the visitor.
+function stopRide(){
+  if(ride)cancelAnimationFrame(ride);
+  ride=0;
+  if(playing){playing=false;showEvening(eveningAt)}
+}
+function moveTo(y,ms,autoplay=false){
+  stopRide();
+  const from=viewport.scrollTop;
+  if(reduced.matches||Math.abs(y-from)<2){viewport.scrollTop=y;return}
+  playing=autoplay;
+  const start=performance.now();
+  function move(now){
+    const progress=clamp((now-start)/ms);
+    viewport.scrollTop=mix(from,y,autoplay?progress:ease(0,1,progress));
+    if(progress<1)ride=requestAnimationFrame(move);
+    else stopRide();
+  }
+  ride=requestAnimationFrame(move);
+}
+for(const event of ['wheel','touchstart','pointerdown']){
+  viewport.addEventListener(event,e=>{
+    if(!play.contains(e.target)||event==='wheel')stopRide();
+  },{passive:true});
+}
+document.addEventListener('keydown',e=>{
+  if(['ArrowUp','ArrowDown','PageDown','PageUp','Home','End',' ','Escape'].includes(e.key)&&e.target!==play)stopRide();
+});
+play.onclick=()=>{
+  if(playing){stopRide();return}
+  if(eveningAt>.985){
+    viewport.scrollTop=eveningStart;
+    eveningAt=eveningTarget=0;
+    showEvening(0);
+  }
+  const endY=eveningStart+eveningLength;
+  const fraction=(endY-viewport.scrollTop)/eveningLength;
+  moveTo(endY,Math.max(600,12500*fraction),true);
+};
+
 function frame(now){
   const dt=Math.min(64,now-last||16);
   last=now;
-  current+=(desired-current)*(1-Math.exp(-dt/88));
-  if(Math.abs(desired-current)<.0002)current=desired;
-  paint(current);
-  raf=current!==desired?requestAnimationFrame(frame):0;
+  const follow=(value,target,delay)=>{
+    const delta=target-value;
+    return Math.abs(delta)<.00015?target:value+delta*(1-Math.exp(-dt/delay));
+  };
+  if(current!==desired){
+    current=follow(current,desired,145);
+    paint(current);
+  }
+  if(galleryAt!==galleryTarget){
+    galleryAt=follow(galleryAt,galleryTarget,105);
+    strip.style.transform='translate3d('+(-travel*galleryAt)+'px,0,0)';
+  }
+  if(eveningAt!==eveningTarget){
+    eveningAt=follow(eveningAt,eveningTarget,135);
+    showEvening(eveningAt);
+  }
+  const moving=current!==desired||galleryAt!==galleryTarget||eveningAt!==eveningTarget;
+  raf=moving?requestAnimationFrame(frame):0;
 }
 const statement=$('.manifesto'),ribbon=$('.ribbon div'),wide=$('.panorama img');
 function update(force=false){
@@ -209,11 +324,16 @@ function update(force=false){
   head.classList.toggle('solid',y>range+height*.09);
   lastY=y;
   desired=reduced.matches?0:clamp(y/Math.max(1,range))*end;
-  if(force||Math.abs(desired-current)>1.6){
-    current=desired;
-    paint(current);
-  }else if(!raf&&desired!==current){
-    last=performance.now();raf=requestAnimationFrame(frame)
+  galleryTarget=reduced.matches?0:clamp((y-offset)/span);
+  eveningTarget=reduced.matches?1:clamp((y-eveningStart)/eveningLength);
+  if(force){
+    current=desired;paint(current);
+    galleryAt=galleryTarget;
+    strip.style.transform='translate3d('+(-travel*galleryAt)+'px,0,0)';
+    eveningAt=eveningTarget;showEvening(eveningAt);
+  }else if(!raf&&(desired!==current||galleryAt!==galleryTarget||eveningAt!==eveningTarget)){
+    last=performance.now();
+    raf=requestAnimationFrame(frame);
   }
   if(reduced.matches)return;
   const box=statement.getBoundingClientRect();
@@ -222,8 +342,6 @@ function update(force=false){
     words.forEach((word,i)=>word.classList.toggle('lit',i/words.length<fraction));
   }
   ribbon.style.transform='translate3d('+(-38*clamp((height-ribbon.getBoundingClientRect().top)/height))+'%,0,0)';
-  const pos=clamp((y-offset)/span);
-  strip.style.transform='translate3d('+(-travel*pos)+'px,0,0)';
   const dy=wide.parentElement.getBoundingClientRect().top;
   wide.style.transform='translate3d(0,'+(-16*clamp(1-dy/(height*1.65)-.39))+'%,0)';
 }
@@ -233,14 +351,19 @@ function resize(){
   travel=Math.max(0,strip.scrollWidth-viewport.clientWidth);
   offset=architecture.offsetTop;
   span=Math.max(1,architecture.offsetHeight-height);
-  tour.resize();update(true);
+  stopRide();measureEvening();tour.resize();update(true);
   $('.enter').textContent=reduced.matches?'Explore the project':'Scroll to enter';
   $('#skip').hidden=reduced.matches;
 }
 function jump(n){
-  const behavior=reduced.matches?'instant':'smooth';
-  if(n>=times.length||reduced.matches)$('#project').scrollIntoView({behavior});
-  else viewport.scrollTo({top:Math.round(range*times[n]/end),behavior});
+  if(n>=times.length||reduced.matches){
+    stopRide();
+    $('#project').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+    return;
+  }
+  const dest=range*times[n]/end;
+  const screens=Math.abs(dest-viewport.scrollTop)/height;
+  moveTo(dest,Math.min(3250,1150+screens*355));
 }
 $$('[data-go]').forEach(btn=>btn.onclick=()=>jump(+btn.dataset.go));
 $('#skip').onclick=()=>jump(6);
@@ -255,6 +378,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
   menu(false);a.blur();e.preventDefault();
+  stopRide();
   const dest=$(a.hash);
   dest.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
 });
@@ -292,5 +416,7 @@ viewport.addEventListener('scroll',()=>update(),{passive:true});
 addEventListener('resize',resize);
 reduced.addEventListener('change',resize);
 addEventListener('load',resize);
+// Opening a residence changes the page height without resizing the window.
+new ResizeObserver(measureEvening).observe($('main'));
 resize();
 })();

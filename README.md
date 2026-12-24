@@ -17,6 +17,12 @@ A scroll-controlled architectural tour of a fictional residential tower in Westw
 
 ![An outdoor room above Westwood](terrace.jpg)
 
+## [Stay for sunset](https://djordje3002.github.io/Solco3D/#sunset)
+
+At the end of the tour, bronze shutters turn to reveal Westwood at dusk. Scroll to bring on the city lights or select **Play sunset** for a 12.5-second time-lapse. Pause, replay or scroll back to golden hour.
+
+![The terrace overlooking Westwood after dark](night.jpg)
+
 ## How it works
 
 The scene combines generated architectural images with CSS perspective, layered architectural surfaces and sliding glass panels. JavaScript maps scroll progress to the camera position, chapter titles and gallery movement. The site respects the system's reduced motion setting.
@@ -25,8 +31,8 @@ The scene combines generated architectural images with CSS perspective, layered 
 | --- | --- |
 | `index.html` | Page structure, wordmark and interactive sections |
 | `style.css` | Typography, responsive layouts and motion preferences |
-| `tour.js` | Camera path, chapter navigation, gallery and form |
-| `*.jpg` | Four local architectural visualizations |
+| `tour.js` | Camera path, chapter navigation, gallery, form and sunset playback |
+| `*.jpg` | Five local architectural visualizations |
 
 ## Run locally
 

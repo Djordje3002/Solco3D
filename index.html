@@ -8,7 +8,7 @@
 <meta name="description" content="A scroll through Solco, a residential concept for Westwood, Los Angeles. Explore the architecture, the loggias and the homes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2217%22%20fill%3D%22%231d1b1b%22%2F%3E%3Cpath%20fill%3D%22%23fff5d7%22%20transform%3D%22translate(9%2C24)%20scale(.49%20.52)%22%20d%3D%22M164%2034H119C117%2028%20109%2025%2082%2025Q49%2025%2049%2031C49%2044%20166%2025%20166%2064%20166%2087%20146%20100%2082%20100Q0%20100%200%2065H46Q50%2074%2084%2074C108%2074%20119%2073%20119%2068%20119%2054%203%2076%203%2034%203%2011%2025%200%2082%200%20137%200%20163%2010%20164%2034Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="city.jpg" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -86,8 +86,30 @@
 <button class="pill wide">Prepare viewing request</button></form></div>
 </section>
 </main>
-<footer><a href="#top" aria-label="Solco"><svg viewBox="0 0 855 100"><use href="#solco"/></svg></a><span>Solco Residences · Los Angeles</span><a href="#top">Back to top</a></footer></div>
+<footer id="sunset" aria-label="Sunset on the Solco terrace">
+  <div class="evening">
+    <div class="terrace-view" aria-hidden="true">
+      <img src="terrace.jpg" alt="" decoding="async">
+      <img id="night" src="night.jpg" alt="" decoding="async" fetchpriority="low">
+      <div class="sparkles"></div>
+    </div>
+    <div class="fins" aria-hidden="true"></div>
+    <div class="evening-shade"></div>
+    <div class="frame left top">Westwood / Los Angeles</div>
+    <div class="frame right top"><span id="hour">6:05 PM</span></div>
+    <h2 class="last-light">Stay for<br><em>sunset.</em></h2>
+    <div class="signature" aria-label="Solco Residences">
+      <svg viewBox="0 0 855 100" aria-hidden="true"><use href="#solco"/></svg>
+      <span>Private residences in Los Angeles</span>
+    </div>
+    <div class="outro-controls">
+      <button id="sunset-play" type="button">Play sunset</button>
+      <div class="sun-dial" aria-hidden="true"><i></i></div>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer></div>
 <dialog aria-label="Viewing request"><button id="close">Close</button><h3>Viewing request</h3><p id="summary"></p><div class="actions"><button class="pill" id="copy">Copy request</button><a class="pill clear" id="mail">Open email draft</a></div></dialog>
 
-<script src="tour.js"></script>
+<script src="tour.js?v=2"></script>
 </body></html>
