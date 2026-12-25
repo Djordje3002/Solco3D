@@ -1,10 +1,12 @@
-# AUVREN Residences
+# Auvren Residences · Architectural walkthrough
 
-[**Explore the live site**](https://djordje3002.github.io/Solco3D/)
+[**Walk through Auvren](https://djordje3002.github.io/Solco3D/) · [Jump to sunset](https://djordje3002.github.io/Solco3D/#sunset) · [Camera design](#how-it-works) · [Run locally](#run-locally)
 
-![Los Angeles at golden hour](city.jpg)
+Travel from the Westwood skyline through a tower façade and into a living room. The entire route works in reverse. JavaScript maps scroll position to a camera path through layered architectural images and CSS perspective transforms.
 
-A scroll-controlled architectural tour of a fictional residential tower in Westwood, Los Angeles. Rise above the palms, follow the travertine seam up the bronze façade and cross the terrace into the living room. Reverse the scroll to travel back through the same scene.
+[![Golden hour above Westwood](city.jpg)](https://djordje3002.github.io/Solco3D/)
+
+**Try reversing the camera.** Stop as the glass panels part, then scroll upward. The panels, camera and chapter titles retrace the same sequence. At the terrace, **Play sunset** takes over the final transition.
 
 ## The walkthrough
 
@@ -17,7 +19,7 @@ A scroll-controlled architectural tour of a fictional residential tower in Westw
 
 ![An outdoor room above Westwood](terrace.jpg)
 
-## [Stay for sunset](https://djordje3002.github.io/Solco3D/#sunset)
+## Stay for sunset
 
 At the end of the tour, bronze shutters turn to reveal Westwood at dusk. Scroll to bring on the city lights or select **Play sunset** for a 12.5-second time-lapse. Pause, replay or scroll back to golden hour.
 
@@ -25,7 +27,9 @@ At the end of the tour, bronze shutters turn to reveal Westwood at dusk. Scroll 
 
 ## How it works
 
-The scene combines generated architectural images with CSS perspective, layered architectural surfaces and sliding glass panels. JavaScript maps scroll progress to the camera position, chapter titles and gallery movement. The site respects the system's reduced motion setting.
+The guided route lets the scene use detailed images for the façade, terrace and room. The tradeoff is a fixed path through the building. Free movement would reveal areas outside the images.
+
+In [tour.js](tour.js), `showEvening()` staggers the rotation of 19 shutter fins. As the gap opens, the daylight terrace fades into its night view, points of light appear and the clock advances. The same progress value drives both manual scrolling and timed playback. Reduced motion is supported.
 
 | File | Purpose |
 | --- | --- |
@@ -41,4 +45,3 @@ Open `index.html` in a modern browser, or run `python3 -m http.server 8080` from
 ![Interior with walnut cabinetry and a sunset view](room.jpg)
 
 This is a design concept inspired by a screen recording. The imagery is AI-generated and the building specifications are illustrative.
-
