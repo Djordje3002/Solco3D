@@ -1,12 +1,18 @@
-# Auvren Residences · Architectural walkthrough
+<h1 align="center">Auvren Residences</h1>
 
-[**Walk through Auvren](https://djordje3002.github.io/Solco3D/) · [Jump to sunset](https://djordje3002.github.io/Solco3D/#sunset) · [Camera design](#how-it-works) · [Run locally](#run-locally)
+<p align="center">Travel from the Westwood skyline through a glass façade to a living room overlooking Los Angeles.</p>
 
-Travel from the Westwood skyline through a tower façade and into a living room. The entire route works in reverse. JavaScript maps scroll position to a camera path through layered architectural images and CSS perspective transforms.
+<p align="center"><a href="https://djordje3002.github.io/Solco3D/"><strong>Walk through Auvren ↗</strong></a> &nbsp; · &nbsp; JavaScript · CSS perspective · Scroll animation</p>
 
 [![Golden hour above Westwood](city.jpg)](https://djordje3002.github.io/Solco3D/)
 
-**Try reversing the camera.** Stop as the glass panels part, then scroll upward. The panels, camera and chapter titles retrace the same sequence. At the terrace, **Play sunset** takes over the final transition.
+[Jump to sunset](https://djordje3002.github.io/Solco3D/#sunset) · [Camera design](#how-it-works) · [Run locally](#run-locally)
+
+## Reverse the camera at the glass
+
+Stop as the glass panels part, then scroll up. The panels, camera and chapter titles retrace the same sequence. JavaScript maps scroll position to a path through layered architectural images, so you can move in either direction.
+
+On the terrace, choose **Play sunset** to hand the last transition over to a timer.
 
 ## The walkthrough
 
@@ -45,3 +51,5 @@ Open `index.html` in a modern browser, or run `python3 -m http.server 8080` from
 ![Interior with walnut cabinetry and a sunset view](room.jpg)
 
 This is a design concept inspired by a screen recording. The imagery is AI-generated and the building specifications are illustrative.
+
+[Walk through Auvren ↗](https://djordje3002.github.io/Solco3D/) · [More interactive projects](https://github.com/Djordje3002#03--creative-development--3d)
